@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#123047" />
+  <title>ABET | Seguimiento académico</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">A</span><div><strong>ABET</strong><small>Seguimiento académico</small></div></div>
+    <nav aria-label="Navegación principal">
+      <button class="nav-item active" data-view="dashboard"><span>◈</span> Resumen</button>
+      <button class="nav-item" data-view="summary"><span>▤</span> Cuadro resumen</button>
+      <button class="nav-item" data-view="history"><span>◷</span> Histórico</button>
+      <button class="nav-item" data-view="records"><span>☷</span> Matriz de evidencias</button>
+      <button class="nav-item" data-view="board"><span>▦</span> Tablero de tareas</button>
+    </nav>
+    <div class="sidebar-bottom"><div class="sync-dot"></div><span id="syncState">Conectando…</span></div>
+  </aside>
+  <main>
+    <header class="topbar">
+      <div><p class="eyebrow">ACREDITACIÓN · PERIODO 2026-01</p><h1 id="pageTitle">Panorama general</h1></div>
+      <div class="top-actions"><button class="ghost" id="loginBtn">Iniciar sesión</button><button class="primary" id="newTaskBtn">+ Nueva tarea</button></div>
+    </header>
+    <section class="filters" aria-label="Filtros">
+      <label>Carrera <select id="careerFilter"><option value="all">Todas las carreras</option></select></label>
+      <label>Modalidad <select id="modeFilter"><option value="all">Todas</option><option>Regular</option><option>EPE</option></select></label>
+      <label>Estado <select id="statusFilter"><option value="all">Todos los estados</option><option>Completado</option><option>En proceso</option><option>Pendiente</option><option>Bloqueado</option></select></label>
+      <label class="search-label"><span>Buscar</span><input id="searchInput" placeholder="Evidencia, responsable…" /></label>
+    </section>
+    <div id="app"></div>
+  </main>
+  <dialog id="taskDialog"><form method="dialog" id="taskForm">
+    <div class="dialog-head"><div><p class="eyebrow">REGISTRO ABET</p><h2 id="dialogTitle">Nueva tarea</h2></div><button class="icon-btn" value="cancel" aria-label="Cerrar">×</button></div>
+    <input type="hidden" id="taskId" />
+    <div class="form-grid">
+      <label>Actividad / evidencia<input id="taskTitle" required placeholder="Ej. Registro de IFC" /></label>
+      <label>Carrera<select id="taskCareer" required></select></label>
+      <label>Modalidad<select id="taskMode"><option>Regular</option><option>EPE</option></select></label>
+      <label>Estado<select id="taskStatus"><option>Completado</option><option>En proceso</option><option>Pendiente</option><option>Bloqueado</option></select></label>
+      <label>Etapa<select id="taskStage"><option>Información base</option><option>Coordinación</option><option>Evidencias</option><option>Evaluación</option><option>Cierre</option></select></label>
+      <label>Responsable<input id="taskOwner" placeholder="Nombre o equipo" /></label>
+      <label>Fecha objetivo<input id="taskDue" type="date" /></label>
+      <label class="full">Comentario / siguiente paso<textarea id="taskNotes" rows="3" placeholder="Contexto, enlace o bloqueo…"></textarea></label>
+    </div>
+    <div class="dialog-footer"><button value="cancel" class="ghost">Cancelar</button><button id="deleteTaskBtn" type="button" class="danger">Eliminar</button><button id="saveTaskBtn" class="primary" value="default">Guardar cambios</button></div>
+  </form></dialog>
+  <link rel="stylesheet" href="summary.css" />
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
